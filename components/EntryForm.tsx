@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { ClipboardList, MapPin, CircleDot, Network, ListTodo, FileText, CheckCircle, Hourglass, Calendar, Target, TrendingUp, Send, Eraser, Loader2 } from 'lucide-react';
+import { ClipboardList, MapPin, CircleDot, Network, ListTodo, FileText, CheckCircle, Hourglass, Calendar, Target, TrendingUp, Send, Eraser } from 'lucide-react';
 import { Entry } from '../types';
 
 interface EntryFormProps {
   onSubmit: (entry: Omit<Entry, 'id'>) => Promise<void>;
-  isSubmitting: boolean;
 }
 
-const EntryForm: React.FC<EntryFormProps> = ({ onSubmit, isSubmitting }) => {
+const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
   const today = new Date().toISOString().split('T')[0];
 
   const initialFormState = {
@@ -234,20 +233,10 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit, isSubmitting }) => {
         <div className="flex flex-col sm:flex-row gap-4 pt-4">
           <button 
             type="submit" 
-            disabled={isSubmitting}
-            className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 disabled:opacity-70 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-[1.01] flex items-center justify-center gap-3 shadow-xl text-lg border border-white/10"
+            className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-[1.01] flex items-center justify-center gap-3 shadow-xl text-lg border border-white/10"
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="w-6 h-6 animate-spin" />
-                Sending...
-              </>
-            ) : (
-              <>
-                <Send className="w-6 h-6" />
-                Submit to Google Sheets
-              </>
-            )}
+            <Send className="w-6 h-6" />
+            Submit to Google Sheets
           </button>
           <button 
             type="button" 

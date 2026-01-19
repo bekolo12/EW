@@ -13,7 +13,6 @@ const App: React.FC = () => {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [scriptUrl, setScriptUrl] = useState<string>(DEFAULT_SCRIPT_URL);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   // Load data from localStorage on mount
@@ -54,32 +53,23 @@ const App: React.FC = () => {
   };
 
   const handleSubmit = async (data: Omit<Entry, 'id'>) => {
-    setIsSubmitting(true);
     const newEntry: Entry = { ...data, id: Date.now() };
 
-    try {
-      // We use no-cors because Google Apps Script doesn't standardly return CORS headers for simple web apps
-      // This means the response is opaque, but the request still goes through.
-      await fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(newEntry)
-      });
+    // Optimistic Update: Immediately update UI and show success
+    setEntries(prev => [...prev, newEntry]);
+    showToast('Entry added and sent to Google Sheets!', 'success');
 
-      // Since we can't read the response in no-cors, we assume success if no network error occurred
-      setEntries(prev => [...prev, newEntry]);
-      showToast('Entry added and sent to Google Sheets!', 'success');
-    } catch (error) {
-      console.error('Submission error:', error);
-      // Fallback: Save locally even if network fails
-      setEntries(prev => [...prev, newEntry]);
-      showToast('Network error. Saved locally only.', 'info');
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Fire and forget: Send to Google Sheets in background
+    fetch(scriptUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newEntry)
+    }).catch(error => {
+      console.error('Background submission error:', error);
+    });
   };
 
   const handleDelete = (id: number) => {
@@ -94,7 +84,7 @@ const App: React.FC = () => {
       <Header onOpenSettings={() => setIsSettingsOpen(true)} />
       
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <EntryForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
+        <EntryForm onSubmit={handleSubmit} />
         <EntryTable entries={entries} onDelete={handleDelete} />
       </main>
 
