@@ -29,7 +29,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit, isSubmitting }) => {
   useEffect(() => {
     const boq = parseFloat(formData.boq.toString()) || 0;
     const completed = parseFloat(formData.completed.toString()) || 0;
-    setFormData(prev => ({ ...prev, remaining: boq - completed }));
+    setFormData(prev => ({ ...prev, remaining: (boq - completed).toString() }));
   }, [formData.boq, formData.completed]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
