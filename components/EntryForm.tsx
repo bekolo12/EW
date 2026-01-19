@@ -97,7 +97,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
             >
               <option value="" disabled className="bg-slate-800">Select Ring</option>
-              {['R1', 'R2', 'R3', 'R4', 'R5', 'R6'].map(r => (
+              {['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'Aerial'].map(r => (
                 <option key={r} value={r} className="bg-slate-800">{r}</option>
               ))}
             </select>
