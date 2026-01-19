@@ -1,0 +1,5 @@
+{
+  "name": "Agile Data Entry",
+  "description": "A project tracking and data entry application allowing users to log Agile project metrics (Province, Ring, BoQ, etc.) and sync them to Google Sheets.",
+  "requestFramePermissions": []
+}
