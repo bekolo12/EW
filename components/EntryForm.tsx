@@ -24,6 +24,18 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
 
   const [formData, setFormData] = useState(initialFormState);
 
+  const activities = [
+    "Poles",
+    "Relocated Poles",
+    "Excavation",
+    "Reinstatement Concrete",
+    "Reinstatement Asphalt",
+    "Distribution HDPE Pipe",
+    "Feeder HDPE Pipe",
+    "HH Installation",
+    "FDT Installation"
+  ];
+
   // Auto-calculate remaining whenever boq or completed changes
   useEffect(() => {
     const boq = parseFloat(formData.boq.toString()) || 0;
@@ -126,15 +138,18 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               <ListTodo className="w-4 h-4 text-cyan-400" />
               Activity
             </label>
-            <input 
-              type="text" 
+            <select 
               name="activity" 
               value={formData.activity} 
               onChange={handleChange}
               required
-              className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
-              placeholder="Enter activity type"
-            />
+              className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
+            >
+              <option value="" disabled className="bg-slate-800">Select Activity</option>
+              {activities.map((act) => (
+                <option key={act} value={act} className="bg-slate-800">{act}</option>
+              ))}
+            </select>
           </div>
         </div>
 
