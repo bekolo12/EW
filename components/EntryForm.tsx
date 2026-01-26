@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ClipboardList, MapPin, CircleDot, Network, ListTodo, FileText, CheckCircle, Hourglass, Calendar, Target, TrendingUp, Send, Eraser } from 'lucide-react';
+import { ClipboardList, MapPin, CircleDot, Network, ListTodo, FileText, CheckCircle, Hourglass, Calendar, Send, Eraser } from 'lucide-react';
 import { Entry } from '../types';
 
 interface EntryFormProps {
@@ -14,12 +14,10 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
     ring: '',
     fdt: '',
     activity: '',
-    boq: '',
-    completed: '',
-    remaining: '',
-    date: today,
     plan: '',
-    actual: ''
+    actual: '',
+    remaining: '',
+    date: today
   };
 
   const [formData, setFormData] = useState(initialFormState);
@@ -36,12 +34,12 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
     "FDT Installation"
   ];
 
-  // Auto-calculate remaining whenever boq or completed changes
+  // Auto-calculate remaining whenever plan or actual changes
   useEffect(() => {
-    const boq = parseFloat(formData.boq.toString()) || 0;
-    const completed = parseFloat(formData.completed.toString()) || 0;
-    setFormData(prev => ({ ...prev, remaining: (boq - completed).toString() }));
-  }, [formData.boq, formData.completed]);
+    const plan = parseFloat(formData.plan.toString()) || 0;
+    const actual = parseFloat(formData.actual.toString()) || 0;
+    setFormData(prev => ({ ...prev, remaining: (plan - actual).toString() }));
+  }, [formData.plan, formData.actual]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -52,11 +50,9 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
     e.preventDefault();
     await onSubmit({
         ...formData,
-        boq: Number(formData.boq),
-        completed: Number(formData.completed),
-        remaining: Number(formData.remaining),
         plan: Number(formData.plan),
-        actual: Number(formData.actual)
+        actual: Number(formData.actual),
+        remaining: Number(formData.remaining)
     });
     // Reset form but keep date
     setFormData({ ...initialFormState, date: formData.date }); 
@@ -158,12 +154,12 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" />
-              BoQ
+              Plan
             </label>
             <input 
               type="number" 
-              name="boq" 
-              value={formData.boq} 
+              name="plan" 
+              value={formData.plan} 
               onChange={handleChange}
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
               placeholder="0"
@@ -172,12 +168,12 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-green-400" />
-              Completed
+              Actual
             </label>
             <input 
               type="number" 
-              name="completed" 
-              value={formData.completed} 
+              name="actual" 
+              value={formData.actual} 
               onChange={handleChange}
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
               placeholder="0"
@@ -199,7 +195,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
         </div>
 
         {/* Row 4 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6">
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <Calendar className="w-4 h-4 text-cyan-400" />
@@ -212,34 +208,6 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               onChange={handleChange}
               required
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all [color-scheme:dark]"
-            />
-          </div>
-          <div className="space-y-2">
-            <label className="text-white/90 text-sm font-medium flex items-center gap-2">
-              <Target className="w-4 h-4 text-blue-400" />
-              Plan
-            </label>
-            <input 
-              type="number" 
-              name="plan" 
-              value={formData.plan} 
-              onChange={handleChange}
-              className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
-              placeholder="0"
-            />
-          </div>
-          <div className="space-y-2">
-            <label className="text-white/90 text-sm font-medium flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-purple-400" />
-              Actual
-            </label>
-            <input 
-              type="number" 
-              name="actual" 
-              value={formData.actual} 
-              onChange={handleChange}
-              className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
-              placeholder="0"
             />
           </div>
         </div>

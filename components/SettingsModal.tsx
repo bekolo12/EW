@@ -53,8 +53,8 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, currentU
   
   sheet.appendRow([
     data.province, data.ring, data.fdt, 
-    data.activity, data.boq, data.completed, 
-    data.remaining, data.date, data.plan, data.actual
+    data.activity, data.plan, data.actual, 
+    data.remaining, data.date
   ]);
   
   return ContentService.createTextOutput(JSON.stringify({status: 'success'}))

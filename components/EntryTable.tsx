@@ -27,19 +27,17 @@ const EntryTable: React.FC<EntryTableProps> = ({ entries, onDelete }) => {
               <th className="px-4 py-3 font-medium">Ring</th>
               <th className="px-4 py-3 font-medium">FDT</th>
               <th className="px-4 py-3 font-medium">Activity</th>
-              <th className="px-4 py-3 font-medium">BoQ</th>
-              <th className="px-4 py-3 font-medium">Completed</th>
-              <th className="px-4 py-3 font-medium">Remaining</th>
-              <th className="px-4 py-3 font-medium">Date</th>
               <th className="px-4 py-3 font-medium">Plan</th>
               <th className="px-4 py-3 font-medium">Actual</th>
+              <th className="px-4 py-3 font-medium">Remaining</th>
+              <th className="px-4 py-3 font-medium">Date</th>
               <th className="px-4 py-3 font-medium text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="text-white/90 divide-y divide-white/5">
             {entries.length === 0 ? (
               <tr>
-                <td colSpan={11} className="px-4 py-12 text-center text-white/40">
+                <td colSpan={9} className="px-4 py-12 text-center text-white/40">
                   <div className="flex flex-col items-center gap-3">
                     <Inbox className="w-12 h-12 opacity-50" />
                     <p className="text-lg">No entries yet</p>
@@ -54,12 +52,10 @@ const EntryTable: React.FC<EntryTableProps> = ({ entries, onDelete }) => {
                   <td className="px-4 py-3">{entry.ring}</td>
                   <td className="px-4 py-3">{entry.fdt}</td>
                   <td className="px-4 py-3">{entry.activity}</td>
-                  <td className="px-4 py-3">{entry.boq}</td>
-                  <td className="px-4 py-3 text-green-400">{entry.completed}</td>
+                  <td className="px-4 py-3">{entry.plan}</td>
+                  <td className="px-4 py-3 text-green-400">{entry.actual}</td>
                   <td className="px-4 py-3 text-yellow-400">{entry.remaining}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-sm text-white/70">{entry.date}</td>
-                  <td className="px-4 py-3 text-blue-400">{entry.plan}</td>
-                  <td className="px-4 py-3 text-purple-400">{entry.actual}</td>
                   <td className="px-4 py-3 text-right">
                     <button 
                       onClick={() => onDelete(entry.id)} 

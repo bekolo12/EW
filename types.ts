@@ -4,12 +4,10 @@ export interface Entry {
   ring: string;
   fdt: string;
   activity: string;
-  boq: number | string;
-  completed: number | string;
-  remaining: number | string;
-  date: string;
   plan: number | string;
   actual: number | string;
+  remaining: number | string;
+  date: string;
 }
 
 export type ToastType = 'success' | 'error' | 'info';
