@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { ClipboardList, MapPin, CircleDot, Network, ListTodo, FileText, CheckCircle, Hourglass, Calendar, Send, Eraser } from 'lucide-react';
 import { Entry } from '../types';
+import { Language } from '../translations';
 
 interface EntryFormProps {
   onSubmit: (entry: Omit<Entry, 'id'>) => Promise<void>;
+  t: any;
+  currentLang: Language;
 }
 
-const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
+const EntryForm: React.FC<EntryFormProps> = ({ onSubmit, t, currentLang }) => {
   const today = new Date().toISOString().split('T')[0];
 
   const initialFormState = {
@@ -22,7 +25,8 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
 
   const [formData, setFormData] = useState(initialFormState);
 
-  const activities = [
+  // The keys allow us to map consistent IDs if needed, but for the sheet we want the localized string
+  const activityKeys = [
     "Poles",
     "Relocated Poles",
     "Excavation",
@@ -67,9 +71,9 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
       <div className="bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-5">
         <h2 className="text-xl font-semibold text-white flex items-center gap-2">
           <ClipboardList className="w-6 h-6" />
-          Baghdad Data Entry Form
+          {t.headerTitle}
         </h2>
-        <p className="text-blue-100 text-sm mt-1">Enter project tracking information</p>
+        <p className="text-blue-100 text-sm mt-1">{t.headerSubtitle}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="p-6 space-y-6">
@@ -78,7 +82,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <MapPin className="w-4 h-4 text-cyan-400" />
-              Province
+              {t.province}
             </label>
             <select 
               name="province" 
@@ -87,7 +91,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               required
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
             >
-              <option value="" disabled className="bg-slate-800">Select Province</option>
+              <option value="" disabled className="bg-slate-800">{t.selectProvince}</option>
               <option value="Dora" className="bg-slate-800">Dora</option>
               <option value="GZL" className="bg-slate-800">GZL</option>
             </select>
@@ -95,7 +99,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <CircleDot className="w-4 h-4 text-cyan-400" />
-              Ring
+              {t.ring}
             </label>
             <select 
               name="ring" 
@@ -104,7 +108,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               required
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
             >
-              <option value="" disabled className="bg-slate-800">Select Ring</option>
+              <option value="" disabled className="bg-slate-800">{t.selectRing}</option>
               {['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'Aerial'].map(r => (
                 <option key={r} value={r} className="bg-slate-800">{r}</option>
               ))}
@@ -117,7 +121,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <Network className="w-4 h-4 text-cyan-400" />
-              FDT
+              {t.fdt}
             </label>
             <input 
               type="text" 
@@ -126,13 +130,13 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               onChange={handleChange}
               required
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
-              placeholder="Enter FDT value"
+              placeholder={t.enterFdt}
             />
           </div>
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <ListTodo className="w-4 h-4 text-cyan-400" />
-              Activity
+              {t.activity}
             </label>
             <select 
               name="activity" 
@@ -141,10 +145,15 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
               required
               className="w-full bg-white/10 border border-white/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
             >
-              <option value="" disabled className="bg-slate-800">Select Activity</option>
-              {activities.map((act) => (
-                <option key={act} value={act} className="bg-slate-800">{act}</option>
-              ))}
+              <option value="" disabled className="bg-slate-800">{t.selectActivity}</option>
+              {activityKeys.map((key) => {
+                const translatedValue = t.activities[key as keyof typeof t.activities] || key;
+                return (
+                  <option key={key} value={key} className="bg-slate-800">
+                    {translatedValue}
+                  </option>
+                );
+              })}
             </select>
           </div>
         </div>
@@ -154,7 +163,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" />
-              Plan
+              {t.plan}
             </label>
             <input 
               type="number" 
@@ -168,7 +177,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-green-400" />
-              Actual
+              {t.actual}
             </label>
             <input 
               type="number" 
@@ -182,7 +191,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <Hourglass className="w-4 h-4 text-yellow-400" />
-              Remaining
+              {t.remaining}
             </label>
             <input 
               type="number" 
@@ -199,7 +208,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
           <div className="space-y-2">
             <label className="text-white/90 text-sm font-medium flex items-center gap-2">
               <Calendar className="w-4 h-4 text-cyan-400" />
-              Date
+              {t.date}
             </label>
             <input 
               type="date" 
@@ -218,8 +227,8 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
             type="submit" 
             className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-[1.01] flex items-center justify-center gap-3 shadow-xl text-lg border border-white/10"
           >
-            <Send className="w-6 h-6" />
-            Submit to Google Sheets
+            <Send className="w-6 h-6 rtl:rotate-180" />
+            {t.submit}
           </button>
           <button 
             type="button" 
@@ -227,7 +236,7 @@ const EntryForm: React.FC<EntryFormProps> = ({ onSubmit }) => {
             className="sm:w-40 bg-white/10 hover:bg-white/20 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 border border-white/30 flex items-center justify-center gap-2"
           >
             <Eraser className="w-5 h-5" />
-            Clear
+            {t.clear}
           </button>
         </div>
       </form>
